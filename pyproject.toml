@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-ai"
+version = "1.0.0"
+description = "Aura.AI — Real-time city mood & sentiment tracker for Indian cities"
+requires-python = ">=3.10"
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.12",
+    "uvicorn[standard]>=0.34.3",
+    "starlette>=0.46.2",
+
+    # Data validation
+    "pydantic>=2.11.6",
+    "pydantic-settings>=2.9.1",
+
+    # Environment / config
+    "python-dotenv>=1.1.0",
+
+    # HTTP client (data_collector fetches weather, news, twitter APIs)
+    "requests>=2.32.4",
+
+    # Sentiment analysis (vaderSentiment.vaderSentiment used in data_collector.py)
+    "vaderSentiment>=3.3.2",
+
+    # Google Gemini LLM (google.generativeai used in llm_service.py)
+    "google-generativeai>=0.8.0",
+
+    # Logging
+    "loguru>=0.7.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.1",
+    "pylint>=3.3.7",
+    "isort>=6.0.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["services*", "models*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.isort]
+profile = "black"

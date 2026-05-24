@@ -1,0 +1,7 @@
+.venv
+.env
+__pycache__/
+*.pyc
+*.db
+Frontend/node_modules/
+repomix-output.md

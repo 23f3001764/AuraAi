@@ -1,0 +1,15 @@
+fastapi>=0.115.12
+uvicorn[standard]>=0.34.3
+starlette>=0.46.2
+pydantic>=2.11.6
+pydantic-settings>=2.9.1
+python-dotenv>=1.1.0
+requests>=2.32.4
+vaderSentiment>=3.3.2
+google-generativeai>=0.8.0
+loguru>=0.7.3
+
+[dev]
+pytest>=8.4.1
+pylint>=3.3.7
+isort>=6.0.1
